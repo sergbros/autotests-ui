@@ -50,7 +50,7 @@ def chromium_page_with_state(initialize_browser_state, playwright: Playwright) -
     browser.close()
 
 
-pytest_plugins = (
-    "tests.fixtures.browsers",
-    "tests.fixtures.api",
-)
+# pytest_plugins = (
+#     "tests.fixtures.browsers",
+#     "tests.fixtures.api",
+# )

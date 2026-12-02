@@ -1,5 +1,7 @@
 from playwright.sync_api import Page, expect
 
+from components.navigation.navbar_component import NavbarComponent
+from components.navigation.sidebar_component import SidebarComponent
 from pages.base_page import BasePage
 from dataclasses import dataclass
 
@@ -16,6 +18,9 @@ class CheckVisibleCourseCardParams:
 class CoursesListPage(BasePage):
     def __init__(self, page: Page):
         super().__init__(page)
+
+        self.navbar = NavbarComponent(page)
+        self.sidebar = SidebarComponent(page)
 
         # Заголовок и кнопка создания курса
         self.courses_title = page.get_by_test_id('courses-list-toolbar-title-text')
@@ -61,7 +66,7 @@ class CoursesListPage(BasePage):
 
     def check_visible_course_card(
             self,
-            params: CheckVisibleCourseCardParams
+            params: CheckVisibleCourseCardParams    # в HW 7.3 параметры не объединены в дата-класс.
     ):
         expect(self.course_image.nth(params.index)).to_be_visible()
 

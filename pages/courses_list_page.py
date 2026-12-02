@@ -1,5 +1,6 @@
 from playwright.sync_api import Page, expect
 
+from components.courses.CourseViewComponent import CourseViewComponent
 from components.navigation.navbar_component import NavbarComponent
 from components.navigation.sidebar_component import SidebarComponent
 from pages.base_page import BasePage
@@ -29,16 +30,9 @@ class CoursesListPage(BasePage):
         self.create_course_button = page.get_by_test_id('courses-list-toolbar-create-course-button')
 
         # Карточка курса
-        self.course_title = page.get_by_test_id('course-widget-title-text')
-        self.course_image = page.get_by_test_id('course-preview-image')
-        self.course_max_score_text = page.get_by_test_id('course-max-score-info-row-view-text')
-        self.course_min_score_text = page.get_by_test_id('course-min-score-info-row-view-text')
-        self.course_estimated_time_text = page.get_by_test_id('course-estimated-time-info-row-view-text')
-
         # Меню курса
-        self.course_menu_button = page.get_by_test_id('course-view-menu-button')
-        self.course_edit_menu_item = page.get_by_test_id('course-view-edit-menu-item')
-        self.course_delete_menu_item = page.get_by_test_id('course-view-delete-menu-item')
+        # Заменили локаторы на компонент
+        self.course_view = CourseViewComponent(page)
 
         # Пустой блок при отсутствии курсов
         # Локаторы заменены компонентом
@@ -59,35 +53,3 @@ class CoursesListPage(BasePage):
 
     def click_create_course_button(self):
         self.create_course_button.click()
-
-    def check_visible_course_card(
-            self,
-            params: CheckVisibleCourseCardParams    # в HW 7.3 параметры не объединены в дата-класс.
-    ):
-        expect(self.course_image.nth(params.index)).to_be_visible()
-
-        expect(self.course_title.nth(params.index)).to_be_visible()
-        expect(self.course_title.nth(params.index)).to_have_text(params.title)
-
-        expect(self.course_max_score_text.nth(params.index)).to_be_visible()
-        expect(self.course_max_score_text.nth(params.index)).to_have_text(f"Max score: {params.max_score}")
-
-        expect(self.course_min_score_text.nth(params.index)).to_be_visible()
-        expect(self.course_min_score_text.nth(params.index)).to_have_text(f"Min score: {params.min_score}")
-
-        expect(self.course_estimated_time_text.nth(params.index)).to_be_visible()
-        expect(self.course_estimated_time_text.nth(params.index)).to_have_text(
-            f"Estimated time: {params.estimated_time}"
-        )
-
-    def click_edit_course(self, index: int):
-        self.course_menu_button.nth(index).click()
-
-        expect(self.course_edit_menu_item.nth(index)).to_be_visible()
-        self.course_edit_menu_item.nth(index).click()
-
-    def click_delete_course(self, index: int):
-        self.course_menu_button.nth(index).click()
-
-        expect(self.course_delete_menu_item.nth(index)).to_be_visible()
-        self.course_delete_menu_item.nth(index).click()

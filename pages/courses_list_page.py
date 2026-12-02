@@ -1,6 +1,7 @@
 from playwright.sync_api import Page, expect
 
 from components.courses.CourseViewComponent import CourseViewComponent
+from components.courses.courses_list_toolbar_view_component import CoursesListToolbarViewComponent
 from components.navigation.navbar_component import NavbarComponent
 from components.navigation.sidebar_component import SidebarComponent
 from pages.base_page import BasePage
@@ -26,8 +27,8 @@ class CoursesListPage(BasePage):
         self.sidebar = SidebarComponent(page)
 
         # Заголовок и кнопка создания курса
-        self.courses_title = page.get_by_test_id('courses-list-toolbar-title-text')
-        self.create_course_button = page.get_by_test_id('courses-list-toolbar-create-course-button')
+        # Локаторы были заменены компонентом
+        self.toolbar_view = CoursesListToolbarViewComponent(page)
 
         # Карточка курса
         # Меню курса
@@ -38,18 +39,10 @@ class CoursesListPage(BasePage):
         # Локаторы заменены компонентом
         self.empty_view = EmptyViewComponent(page, 'courses-list')
 
-    def check_visible_courses_title(self):
-        expect(self.courses_title).to_be_visible()
-        expect(self.courses_title).to_have_text('Courses')
-
     def check_visible_empty_view(self):
         self.empty_view.check_visible(
             title='There is no results',
             description='Results from the load test pipeline will be displayed here'
         )
 
-    def check_visible_create_course_button(self):
-        expect(self.create_course_button).to_be_visible()
-
-    def click_create_course_button(self):
-        self.create_course_button.click()
+    # Методы были удалены, т.к. в автотестах будут использоваться методы компонента

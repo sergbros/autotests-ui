@@ -1,41 +1,52 @@
+import os
+
 import pytest
+from _pytest.fixtures import SubRequest
 from playwright.sync_api import Playwright, Page
 
-
-@pytest.fixture
-def chromium_page(playwright: Playwright) -> Page:
-    browser = playwright.firefox.launch(headless=False)
-    yield browser.new_page()
-    browser.close()
+from pages.authentication.registration_page import RegistrationPage
 
 
 @pytest.fixture
-def chromium_page_with_state(initialize_browser_state, playwright: Playwright) -> Page:
+def chromium_page(request: SubRequest, playwright: Playwright) -> Page:
     browser = playwright.firefox.launch(headless=False)
-    context = browser.new_context(storage_state="browser-state.json")
-    yield context.new_page()
-    browser.close()
+    context = browser.new_context()
+    context.tracing.start(screenshots=True, snapshots=True, sources=True)
+
+    try:
+        yield context.new_page()
+    finally:
+        os.makedirs('./tracing', exist_ok=True)
+        context.tracing.stop(path=f'./tracing/{request.node.name}.zip')
+        browser.close()
 
 
 @pytest.fixture(scope="session")
 def initialize_browser_state(playwright: Playwright):
     browser = playwright.firefox.launch(headless=False)
     context = browser.new_context()
+    context.tracing.start(screenshots=True, snapshots=True, sources=True)
     page = context.new_page()
 
-    page.goto("https://nikita-filonov.github.io/qa-automation-engineer-ui-course/#/auth/registration")
-
-    email_input = page.get_by_test_id('registration-form-email-input').locator('input')
-    email_input.fill('user.name@gmail.com')
-
-    username_input = page.get_by_test_id('registration-form-username-input').locator('input')
-    username_input.fill('username')
-
-    password_input = page.get_by_test_id('registration-form-password-input').locator('input')
-    password_input.fill('password')
-
-    registration_button = page.get_by_test_id('registration-page-registration-button')
-    registration_button.click()
+    registration_page = RegistrationPage(page=page)
+    registration_page.visit('https://nikita-filonov.github.io/qa-automation-engineer-ui-course/#/auth/registration')
+    registration_page.registration_form.fill(email='user.name@gmail.com', username='username', password='password')
+    registration_page.click_registration_button()
 
     context.storage_state(path="browser-state.json")
+    context.tracing.stop(path="./tracing/initialize_browser_state.zip")
     browser.close()
+
+
+@pytest.fixture
+def chromium_page_with_state(initialize_browser_state, request: SubRequest, playwright: Playwright) -> Page:
+    browser = playwright.firefox.launch(headless=False)
+    context = browser.new_context(storage_state="browser-state.json")
+    context.tracing.start(screenshots=True, snapshots=True, sources=True)
+
+    try:
+        yield context.new_page()
+    finally:
+        os.makedirs('./tracing', exist_ok=True)
+        context.tracing.stop(path=f'./tracing/{request.node.name}.zip')
+        browser.close()

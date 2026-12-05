@@ -1,5 +1,3 @@
-import os
-
 import allure
 import pytest
 from _pytest.fixtures import SubRequest
@@ -11,25 +9,23 @@ from pages.authentication.registration_page import RegistrationPage
 @pytest.fixture
 def chromium_page(request: SubRequest, playwright: Playwright) -> Page:
     browser = playwright.firefox.launch(headless=False)
-    context = browser.new_context()
+    context = browser.new_context(record_video_dir='./videos')
     context.tracing.start(screenshots=True, snapshots=True, sources=True)
+    page = context.new_page()
 
-    try:
-        yield context.new_page()
-    finally:
-        os.makedirs('./tracing', exist_ok=True)
-        context.tracing.stop(path=f'./tracing/{request.node.name}.zip')
-        browser.close()
+    yield page
 
-        # Прикрепляем файл с трейсингом к Allure отчету
-        allure.attach.file(f'./tracing/{request.node.name}.zip', name='trace', extension='zip')
+    context.tracing.stop(path=f'./tracing/{request.node.name}.zip')
+    browser.close()
+
+    allure.attach.file(f'./tracing/{request.node.name}.zip', name='trace', extension='zip')
+    allure.attach.file(page.video.path(), name='video', attachment_type=allure.attachment_type.WEBM)
 
 
 @pytest.fixture(scope="session")
 def initialize_browser_state(playwright: Playwright):
     browser = playwright.firefox.launch(headless=False)
     context = browser.new_context()
-    context.tracing.start(screenshots=True, snapshots=True, sources=True)
     page = context.new_page()
 
     registration_page = RegistrationPage(page=page)
@@ -38,22 +34,20 @@ def initialize_browser_state(playwright: Playwright):
     registration_page.click_registration_button()
 
     context.storage_state(path="browser-state.json")
-    context.tracing.stop(path="./tracing/initialize_browser_state.zip")
     browser.close()
 
 
 @pytest.fixture
 def chromium_page_with_state(initialize_browser_state, request: SubRequest, playwright: Playwright) -> Page:
     browser = playwright.firefox.launch(headless=False)
-    context = browser.new_context(storage_state="browser-state.json")
+    context = browser.new_context(storage_state="browser-state.json", record_video_dir='./videos')
     context.tracing.start(screenshots=True, snapshots=True, sources=True)
+    page = context.new_page()
 
-    try:
-        yield context.new_page()
-    finally:
-        os.makedirs('./tracing', exist_ok=True)
-        context.tracing.stop(path=f'./tracing/{request.node.name}.zip')
-        browser.close()
+    yield page
 
-        # Прикрепляем файл с трейсингом к Allure отчету
-        allure.attach.file(f'./tracing/{request.node.name}.zip', name='trace', extension='zip')
+    context.tracing.stop(path=f'./tracing/{request.node.name}.zip')
+    browser.close()
+
+    allure.attach.file(f'./tracing/{request.node.name}.zip', name='trace', extension='zip')
+    allure.attach.file(page.video.path(), name='video', attachment_type=allure.attachment_type.WEBM)

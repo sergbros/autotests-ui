@@ -4,22 +4,16 @@ from elements.base_element import BaseElement
 
 
 class Input(BaseElement):
-    def get_locator(self, **kwargs) -> Locator:
-        """
-        Сначала мы находим элемент по атрибуту data-testid,
-        а затем внутри него — конкретный тег input.
-        Именно поэтому мы переопределяем метод get_locator,
-        чтобы добавить .locator('input') к локатору,
-        найденному с помощью super().get_locator()
-        :param kwargs:
-        :return:
-        """
-        return super().get_locator(**kwargs).locator('input')
+    def get_locator(self, nth: int = 0, **kwargs) -> Locator:
+        # Добавили аргумент nth и передаем его в get_locator
+        return super().get_locator(nth, **kwargs).locator('input')
 
-    def fill(self, value: str, **kwargs):
-        locator = self.get_locator(**kwargs)
+    def fill(self, value: str, nth: int = 0, **kwargs):
+        # Добавили аргумент nth и передаем его в get_locator
+        locator = self.get_locator(nth, **kwargs)
         locator.fill(value)
 
-    def check_have_value(self, value: str, **kwargs):
-        locator = self.get_locator(**kwargs)
+    def check_have_value(self, value: str, nth: int = 0, **kwargs):
+        # Добавили аргумент nth и передаем его в get_locator
+        locator = self.get_locator(nth, **kwargs)
         expect(locator).to_have_value(value)

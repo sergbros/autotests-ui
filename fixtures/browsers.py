@@ -1,5 +1,6 @@
 import os
 
+import allure
 import pytest
 from _pytest.fixtures import SubRequest
 from playwright.sync_api import Playwright, Page
@@ -19,6 +20,9 @@ def chromium_page(request: SubRequest, playwright: Playwright) -> Page:
         os.makedirs('./tracing', exist_ok=True)
         context.tracing.stop(path=f'./tracing/{request.node.name}.zip')
         browser.close()
+
+        # Прикрепляем файл с трейсингом к Allure отчету
+        allure.attach.file(f'./tracing/{request.node.name}.zip', name='trace', extension='zip')
 
 
 @pytest.fixture(scope="session")
@@ -50,3 +54,6 @@ def chromium_page_with_state(initialize_browser_state, request: SubRequest, play
         os.makedirs('./tracing', exist_ok=True)
         context.tracing.stop(path=f'./tracing/{request.node.name}.zip')
         browser.close()
+
+        # Прикрепляем файл с трейсингом к Allure отчету
+        allure.attach.file(f'./tracing/{request.node.name}.zip', name='trace', extension='zip')

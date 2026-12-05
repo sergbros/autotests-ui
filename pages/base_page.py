@@ -1,19 +1,21 @@
-from playwright.sync_api import Page  # Импортируем класс Page
+from typing import Pattern
+
+import allure # Импортируем allure
+from playwright.sync_api import Page, expect
+
 
 class BasePage:
-    # Конструктор класса, принимающий объект Page
-    def __init__(self, page: Page): 
-        self.page = page  # Присваиваем объект page атрибуту класса
+    def __init__(self, page: Page):
+        self.page = page
 
-    def visit(self, url: str):  # Метод для открытия ссылок
-        self.page.goto(
-            url,
-            # wait_until='networkidle'
-            wait_until='domcontentloaded'  # Ждем разбора DOM, не ждем сеть
-        )
+    def visit(self, url: str):
+        with allure.step(f'Opening the url "{url}"'): # Добавили allure.step
+            self.page.goto(url, wait_until='domcontentloaded')
 
-    def reload(self):  # Метод для перезагрузки страницы
-        self.page.reload(
-            # wait_until='networkidle'
-            wait_until='domcontentloaded'  # Ждем разбора DOM, не ждем сеть
-        )
+    def reload(self):
+        with allure.step(f'Reloading page with url "{self.page.url}"'): # Добавили allure.step
+            self.page.reload(wait_until='domcontentloaded')
+
+    def check_current_url(self, expected_url: Pattern[str]):
+        with allure.step(f'Checking that current url matches pattern "{expected_url.pattern}"'): # Добавили allure.step
+            expect(self.page).to_have_url(expected_url)

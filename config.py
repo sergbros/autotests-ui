@@ -1,4 +1,3 @@
-# config.py
 from enum import Enum
 from typing import Self
 
@@ -29,9 +28,6 @@ class Settings(BaseSettings):
         env_nested_delimiter=".",
     )
 
-    def get_base_url(self) -> str:
-        return f"{self.app_url}/"
-
     app_url: HttpUrl
     headless: bool
     browsers: list[Browser]
@@ -40,6 +36,9 @@ class Settings(BaseSettings):
     videos_dir: DirectoryPath
     tracing_dir: DirectoryPath
     browser_state_file: FilePath
+
+    def get_base_url(self) -> str:
+        return f"{self.app_url}/"
 
     @classmethod
     def initialize(cls) -> Self:
@@ -58,5 +57,4 @@ class Settings(BaseSettings):
         )
 
 
-# Инициализируем настройки
 settings = Settings.initialize()

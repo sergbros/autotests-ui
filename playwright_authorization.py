@@ -1,10 +1,12 @@
 from playwright.sync_api import sync_playwright, expect  # Импорт Playwright для синхронного режима и проверки
 
+from config import settings
+
 # Запуск Playwright в синхронном режиме
 with sync_playwright() as playwright:
     # Открываем браузер Chromium (не в headless режиме, чтобы видеть действия)
     # browser = playwright.chromium.launch(headless=False) - Kaspersky ругается на chrome.dll
-    browser = playwright.firefox.launch(headless=False)
+    browser = playwright.firefox.launch(headless=settings.headless)
     page = browser.new_page()  # Создаем новую страницу
 
     # Переходим на страницу авторизации

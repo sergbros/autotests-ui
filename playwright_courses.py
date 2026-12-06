@@ -1,7 +1,9 @@
 from playwright.sync_api import sync_playwright, expect
 
+from config import settings
+
 with sync_playwright() as playwright:
-    browser = playwright.firefox.launch(headless=False)
+    browser = playwright.firefox.launch(headless=settings.headless)
     context = browser.new_context()
     page = context.new_page()
 

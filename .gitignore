@@ -2,3 +2,4 @@
 allure-report
 tracing
 browser-state.json
+__pycache__

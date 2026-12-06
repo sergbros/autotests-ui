@@ -1,6 +1,16 @@
-﻿allure-results
-allure-report
-tracing
-browser-state.json
+﻿# pycharm
+.idea
+
+# python
+.venv
 __pycache__
+
+# allure
+allure-results
+allure-report
+
+# testing artifacts
+*.html
+*.json
 videos
+tracing

@@ -1,7 +1,6 @@
 # UI Course Automation Tests
 
-Этот проект реализует автоматизированные тесты для [UI Course Test Application](https://nikita-filonov.github.io/qa-automation-engineer-ui-course/#/auth/login). The
-tests are written using **Python**, **Pytest**, **Allure** and **Playwright**. Тесты написаны с использованием Python, Pytest, Allure и Playwright. Исходный код тестового приложения доступен на [GitHub](https://github.com/Nikita-Filonov/qa-automation-engineer-ui-course).
+Этот проект реализует автоматизированные тесты для [UI Course Test Application](https://nikita-filonov.github.io/qa-automation-engineer-ui-course/#/auth/login). Тесты написаны с использованием Python, Pytest, Allure и Playwright. Исходный код тестового приложения доступен на [GitHub](https://github.com/Nikita-Filonov/qa-automation-engineer-ui-course).
 
 ## Обзор проекта
 

@@ -1,78 +1,28 @@
 # UI Course Automation Tests
 
-This project implements automated tests for
-the [UI Course Test Application](https://nikita-filonov.github.io/qa-automation-engineer-ui-course/#/auth/login). The
-tests are written using **Python**, **Pytest**, **Allure** and **Playwright**. The test application’s source code is available
-on [GitHub](https://github.com/Nikita-Filonov/qa-automation-engineer-ui-course).
+Этот проект реализует автоматизированные тесты для [UI Course Test Application](https://nikita-filonov.github.io/qa-automation-engineer-ui-course/#/auth/login). The
+tests are written using **Python**, **Pytest**, **Allure** and **Playwright**. Тесты написаны с использованием Python, Pytest, Allure и Playwright. Исходный код тестового приложения доступен на [GitHub](https://github.com/Nikita-Filonov/qa-automation-engineer-ui-course).
 
-## Project Overview
+## Обзор проекта
 
-The goal of this project is to automate the testing of the UI Course application. The automated tests verify various
-functionalities of the application to ensure its stability and correctness. The project structure follows best practices
-for organizing test code with clear, maintainable scripts.
+Цель этого проекта — автоматизация тестирования приложения UI Course. Автоматизированные тесты проверяют различные функциональные возможности приложения, чтобы обеспечить его стабильность и корректность. Структура проекта следует лучшим практикам организации тестового кода с понятными и поддерживаемыми скриптами.
 
-## Getting Started
+### Запуск тестов с генерацией отчёта Allure
 
-### Clone the Repository
-
-To get started, clone the project repository using Git:
-
-```bash
-git clone https://github.com/your-username/your-repo-name.git
-cd your-repo-name
-```
-
-### Create a Virtual Environment
-
-It's recommended to use a virtual environment to manage project dependencies. Follow the instructions for your operating
-system:
-
-#### Linux / MacOS
-
-```bash
-python3 -m venv venv
-source venv/bin/activate
-```
-
-#### Windows
-
-```bash
-python -m venv venv
-venv\Scripts\activate
-```
-
-### Install Dependencies
-
-Once the virtual environment is activated, install the project dependencies listed in `requirements.txt`:
-
-```bash
-pip install -r requirements.txt
-```
-
-### Additional Playwright Setup (if needed)
-
-If you're running Playwright for the first time, you might need to install the required browsers:
-
-```bash
-playwright install
-```
-
-### Running the Tests with Allure Report Generation
-
-To run the tests and generate an Allure report, use the following command:
+Чтобы запустить тесты и сгенерировать отчёт Allure, используйте следующую команду:
 
 ```bash
 pytest -m "regression" --alluredir=./allure-results
 ```
 
-This will execute all tests in the project and display the results in the terminal.
+Эта команда выполнит все тесты в проекте и отобразит результаты в терминале.
 
-### Viewing the Allure Report
+### Просмотр отчёта Allure
 
-After the tests have been executed, you can generate and view the Allure report with:
+После выполнения тестов вы можете сгенерировать и просмотреть отчёт Allure с помощью:
 
 ```bash
 allure serve allure-results
 ```
 
-This command will open the Allure report in your default web browser.
+Эта команда откроет отчёт Allure в вашем браузере по умолчанию.

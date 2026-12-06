@@ -11,3 +11,8 @@ def mock_static_resources(page: Page):
     # Отключаем загрузку статических ресурсов
     page.route("**/*.{ico,png,jpg,webp,mp3,mp4,woff,woff2}", abort) # задаёт правила для маршрутов на сервер.
     # выбирает файлы с указанными расширениями, чтобы перехватить запросы на изображения, звуки, видео, шрифты.
+
+
+# Короткая запись без abort
+# def mock_static_resources(page: Page):
+#     page.route("**/*.{ico,png,jpg,webp,mp3,mp4,woff,woff2}", lambda route: route.abort())
